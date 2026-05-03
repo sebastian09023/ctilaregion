@@ -1,0 +1,947 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+  --bg: #0B0D14;
+  --bg2: #0F1118;
+  --bg3: #141720;
+  --bg4: #1A1E2A;
+  --border: rgba(180,185,210,0.1);
+  --border2: rgba(180,185,210,0.18);
+  --gold: #C9A84C;
+  --gold2: rgba(201,168,76,0.15);
+  --blue: #2563EB;
+  --blue2: rgba(37,99,235,0.15);
+  --text: #E8EAF0;
+  --text2: #8B8FA8;
+  --text3: #5A5E74;
+  --red: #DC2626;
+  --green: #16A34A;
+  --amber: #D97706;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* LOGIN */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg);padding:20px;}
+.login-box{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:40px 36px;width:100%;max-width:400px;text-align:center;}
+.login-escudo{margin:0 auto 20px;}
+.login-title{font-size:20px;font-weight:600;color:var(--text);font-family:Georgia,serif;letter-spacing:0.3px;}
+.login-sub{font-size:12px;color:var(--text2);margin-top:6px;letter-spacing:0.5px;text-transform:uppercase;}
+.login-divider{height:1px;background:var(--border);margin:24px 0;}
+.login-label{font-size:11px;color:var(--text2);text-align:left;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.8px;}
+.login-input{width:100%;padding:11px 14px;font-size:14px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);margin-bottom:12px;outline:none;}
+.login-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.1);}
+.login-input::placeholder{color:var(--text3);}
+.login-btn{width:100%;padding:11px;background:var(--gold);color:#0B0D14;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:0.5px;text-transform:uppercase;margin-top:4px;}
+.login-btn:hover{background:#D4BA6A;}
+.login-err{font-size:12px;color:#F87171;margin-top:10px;padding:8px 12px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:4px;display:none;}
+.login-admin-hint{font-size:11px;color:var(--text3);margin-top:16px;}
+.login-admin-btn{font-size:11px;color:var(--gold);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:4px;}
+
+/* HEADER */
+#app{display:none;flex-direction:column;min-height:100vh;}
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border2);}
+.hdr-stripe{background:var(--gold);height:3px;}
+.hdr-main{display:flex;align-items:center;gap:16px;padding:14px 20px;}
+.hdr-escudo{width:52px;height:52px;flex-shrink:0;}
+.hdr-vln{width:1px;height:44px;background:var(--border2);flex-shrink:0;margin:0 4px;}
+.hdr-info{}
+.hdr-region{font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;}
+.hdr-title{font-size:17px;font-weight:600;color:var(--text);font-family:Georgia,serif;}
+.hdr-sub{font-size:11px;color:var(--text2);margin-top:2px;}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.user-badge{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px 14px;text-align:right;}
+.user-role{font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;}
+.user-name{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;}
+.logout-btn{font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer;padding:4px 8px;}
+.logout-btn:hover{color:var(--text);}
+
+/* NAV */
+.nav{background:var(--bg2);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;padding:0 16px;gap:0;}
+.nb{padding:12px 16px;font-size:11px;color:var(--text3);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;letter-spacing:0.8px;text-transform:uppercase;font-weight:500;}
+.nb:hover{color:var(--text2);}
+.nb.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* CONTENT */
+.content{flex:1;padding:20px;background:var(--bg);}
+.sec{display:none;}.sec.active{display:block;}
+.eyebrow{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:20px;}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px 16px;border-top:2px solid;}
+.stat.bl{border-top-color:#2563EB;}.stat.gd{border-top-color:var(--gold);}.stat.gr{border-top-color:#16A34A;}.stat.rd{border-top-color:#DC2626;}.stat.pu{border-top-color:#7C3AED;}
+.stat-l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;}
+.stat-n{font-size:28px;font-weight:300;color:var(--text);margin-top:4px;font-family:Georgia,serif;}
+.stat-s{font-size:11px;color:var(--text3);margin-top:1px;}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:18px 20px;margin-bottom:10px;}
+.card:hover{border-color:var(--border2);}
+.card-title{font-size:15px;font-weight:600;color:var(--text);}
+.card-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;}
+
+/* BTNS */
+.btn-p{background:var(--gold);color:#0B0D14;border:none;padding:8px 16px;border-radius:5px;font-size:11px;cursor:pointer;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;}
+.btn-p:hover{background:#D4BA6A;}
+.btn-s{background:var(--bg3);color:var(--text2);border:1px solid var(--border2);padding:7px 14px;border-radius:5px;font-size:11px;cursor:pointer;font-weight:500;}
+.btn-s:hover{color:var(--text);border-color:var(--border2);}
+.btn-ed{background:var(--blue2);color:#93C5FD;border:1px solid rgba(37,99,235,0.25);padding:5px 10px;border-radius:4px;font-size:11px;cursor:pointer;}
+.btn-del{background:rgba(220,38,38,0.1);color:#F87171;border:1px solid rgba(220,38,38,0.2);padding:5px 10px;border-radius:4px;font-size:11px;cursor:pointer;}
+.btn-save{background:var(--gold);color:#0B0D14;border:none;padding:7px 14px;border-radius:5px;font-size:11px;cursor:pointer;font-weight:600;}
+.btn-cnl{background:none;color:var(--text3);border:1px solid var(--border);padding:7px 12px;border-radius:5px;font-size:11px;cursor:pointer;}
+
+/* INPUTS */
+.abar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+.inp{padding:8px 12px;font-size:12px;border:1px solid var(--border2);border-radius:5px;background:var(--bg3);color:var(--text);outline:none;}
+.inp:focus{border-color:var(--gold);}
+.inp::placeholder{color:var(--text3);}
+.inp-search{flex:1;min-width:160px;max-width:240px;}
+.sel{padding:8px 10px;font-size:12px;border:1px solid var(--border2);border-radius:5px;background:var(--bg3);color:var(--text2);outline:none;}
+.sel:focus{border-color:var(--gold);}
+
+/* BADGES */
+.bdg{font-size:10px;padding:3px 8px;border-radius:20px;white-space:nowrap;font-weight:500;letter-spacing:0.3px;}
+.bdg-bl{background:rgba(37,99,235,0.15);color:#93C5FD;border:1px solid rgba(37,99,235,0.25);}
+.bdg-gd{background:rgba(201,168,76,0.15);color:var(--gold);border:1px solid rgba(201,168,76,0.25);}
+.bdg-gr{background:rgba(22,163,74,0.15);color:#86EFAC;border:1px solid rgba(22,163,74,0.25);}
+.bdg-rd{background:rgba(220,38,38,0.15);color:#F87171;border:1px solid rgba(220,38,38,0.25);}
+.bdg-gy{background:rgba(107,114,128,0.15);color:#9CA3AF;border:1px solid rgba(107,114,128,0.25);}
+.bdg-pu{background:rgba(124,58,237,0.15);color:#C4B5FD;border:1px solid rgba(124,58,237,0.25);}
+.bdg-te{background:rgba(13,148,136,0.15);color:#5EEAD4;border:1px solid rgba(13,148,136,0.25);}
+
+/* DETAIL GRID */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;}
+.dk{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.7px;}
+.dv{font-size:13px;color:var(--text);margin-top:2px;}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;margin:2px;background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
+.empty{text-align:center;padding:48px 20px;color:var(--text3);font-size:13px;}
+
+/* PERSONAL CARD */
+.per-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px 16px;margin-bottom:8px;}
+.per-card.editing{border-color:var(--gold);background:var(--bg3);}
+.per-view{display:flex;align-items:center;gap:12px;}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--gold);flex-shrink:0;}
+.per-info{flex:1;}
+.per-name{font-size:14px;font-weight:600;color:var(--text);}
+.per-role{font-size:12px;color:var(--text2);margin-top:2px;}
+.per-meta{font-size:11px;color:var(--text3);margin-top:3px;}
+.per-acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.per-edit-form{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+.fg{margin-bottom:10px;}
+.fl{font-size:10px;color:var(--text3);margin-bottom:5px;display:block;text-transform:uppercase;letter-spacing:0.8px;}
+.fi,.fsel2,.fta{width:100%;padding:8px 11px;font-size:13px;border:1px solid var(--border2);border-radius:5px;background:var(--bg);color:var(--text);font-family:inherit;outline:none;}
+.fi:focus,.fsel2:focus,.fta:focus{border-color:var(--gold);}
+.fi::placeholder{color:var(--text3);}
+.fta{min-height:70px;resize:vertical;}
+.edit-acts{display:flex;gap:8px;margin-top:10px;}
+.historial{margin-top:12px;padding:10px 12px;background:var(--bg);border-radius:5px;border-left:2px solid var(--border2);}
+.hist-tit{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:7px;}
+.hist-item{font-size:11px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border);}
+.hist-item:last-child{border-bottom:none;}
+.hist-date{font-size:10px;color:var(--text3);margin-right:6px;}
+
+/* LOG */
+.log-e{padding:9px 0;border-bottom:1px solid var(--border);}
+.log-e:last-child{border-bottom:none;}
+.log-t{font-size:10px;color:var(--text3);}
+.log-m{font-size:13px;color:var(--text2);margin-top:2px;}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);}
+.ov.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-top:2px solid var(--gold);border-radius:8px;padding:24px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:18px;font-family:Georgia,serif;}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;}
+
+/* UPLOAD */
+.upload-zone{border:1.5px dashed var(--border2);border-radius:6px;padding:24px;text-align:center;cursor:pointer;margin-bottom:12px;transition:all 0.15s;}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gold);background:rgba(201,168,76,0.04);}
+.upload-txt{font-size:13px;color:var(--text2);}
+.upload-sub{font-size:11px;color:var(--text3);margin-top:4px;}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px;}
+.ev-item{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:10px;cursor:pointer;position:relative;}
+.ev-item:hover{border-color:var(--border2);}
+.ev-thumb{width:100%;height:78px;object-fit:cover;border-radius:4px;}
+.ev-ph{width:100%;height:78px;background:var(--bg4);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:24px;}
+.ev-name{font-size:11px;color:var(--text2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ev-del{position:absolute;top:5px;right:5px;background:rgba(220,38,38,0.85);color:#fff;border:none;border-radius:3px;font-size:10px;padding:2px 5px;cursor:pointer;display:none;}
+.ev-item:hover .ev-del{display:block;}
+
+/* UNIDADES */
+.un-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px;}
+.un-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px 16px;border-left:3px solid var(--gold);}
+.un-name{font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:0.5px;}
+.un-full{font-size:11px;color:var(--text2);margin-top:2px;}
+.un-n{font-size:24px;font-weight:300;color:var(--text);margin-top:8px;font-family:Georgia,serif;}
+.un-l{font-size:10px;color:var(--text3);margin-top:1px;}
+
+/* JERARQUIA */
+.jer-row{display:flex;align-items:center;padding:7px 10px;border-radius:5px;margin-bottom:2px;border-left:2px solid var(--border);}
+.jer-row.yo{border-left-color:var(--gold);background:rgba(201,168,76,0.05);}
+.jer-dot{width:7px;height:7px;border-radius:50%;margin-right:10px;flex-shrink:0;}
+.jer-cargo{font-size:13px;color:var(--text);}
+.jer-cargo.yo{color:var(--gold);font-weight:600;}
+.jer-count{margin-left:auto;font-size:11px;color:var(--text3);}
+.yo-tag{font-size:9px;color:var(--gold);border:1px solid rgba(201,168,76,0.4);padding:1px 5px;border-radius:3px;margin-left:7px;}
+.nivel-sep{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin:12px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+
+/* NOACCESS */
+.noaccess{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg);}
+.noaccess-box{text-align:center;padding:40px;}
+
+/* FOOTER */
+.foot{background:var(--bg2);border-top:1px solid var(--border);padding:10px 20px;text-align:center;}
+.foot-t{font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;}
+
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;align-items:center;justify-content:center;}
+.loading-overlay.show{display:flex;}
+.loading-box{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:24px 32px;text-align:center;}
+.loading-txt{font-size:13px;color:var(--text2);margin-top:10px;}
+.spinner{width:32px;height:32px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading-ov">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-txt" id="loading-txt">Cargando...</div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <svg class="login-escudo" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#8B6914"/></linearGradient></defs>
+      <path d="M32 4L6 15v18c0 16 11 29 26 34 15-5 26-18 26-34V15L32 4z" fill="#141720" stroke="url(#lg1)" stroke-width="1.5"/>
+      <text x="32" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#C9A84C" font-family="Georgia,serif">CTI</text>
+      <line x1="18" y1="34" x2="46" y2="34" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+      <text x="32" y="45" text-anchor="middle" font-size="5" fill="rgba(201,168,76,0.6)" font-family="sans-serif" letter-spacing="1">INVESTIGACIÓN</text>
+    </svg>
+    <div class="login-title">Cuerpo Técnico de Investigación</div>
+    <div class="login-sub">La Región RP · Sistema de Gestión Institucional</div>
+    <div class="login-divider"></div>
+    <label class="login-label">Placa / Badge CTI</label>
+    <input class="login-input" id="login-placa" placeholder="Ej: CTI-0042" onkeydown="if(event.key==='Enter')tryLogin()">
+    <label class="login-label">Nombre completo</label>
+    <input class="login-input" id="login-nombre" placeholder="Tu nombre en el servidor" onkeydown="if(event.key==='Enter')tryLogin()">
+    <button class="login-btn" onclick="tryLogin()">Ingresar al sistema</button>
+    <div class="login-err" id="login-err">Placa no autorizada. Contacta al Subdirector General.</div>
+    <div class="login-admin-hint">¿Eres el administrador?<button class="login-admin-btn" onclick="tryAdminLogin()">Acceso de subdirector</button></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;flex-direction:column;min-height:100vh;">
+  <div class="hdr">
+    <div class="hdr-stripe"></div>
+    <div class="hdr-main">
+      <svg class="hdr-escudo" width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#8B6914"/></linearGradient></defs>
+        <path d="M32 4L6 15v18c0 16 11 29 26 34 15-5 26-18 26-34V15L32 4z" fill="#141720" stroke="url(#lg2)" stroke-width="1.5"/>
+        <text x="32" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#C9A84C" font-family="Georgia,serif">CTI</text>
+        <line x1="18" y1="34" x2="46" y2="34" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+        <text x="32" y="45" text-anchor="middle" font-size="5" fill="rgba(201,168,76,0.6)" font-family="sans-serif" letter-spacing="1">INVESTIGACIÓN</text>
+      </svg>
+      <div class="hdr-vln"></div>
+      <div class="hdr-info">
+        <div class="hdr-region">La Región RP · Servidor de Roleplay Realista</div>
+        <div class="hdr-title">Cuerpo Técnico de Investigación</div>
+        <div class="hdr-sub">Sistema Integral de Gestión — Uso exclusivo CTI</div>
+      </div>
+      <div class="hdr-right">
+        <div class="user-badge">
+          <div class="user-role" id="hdr-role">—</div>
+          <div class="user-name" id="hdr-name">—</div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Salir</button>
+      </div>
+    </div>
+  </div>
+  <div class="nav" id="main-nav">
+    <button class="nb active" onclick="showSec('dashboard')">Inicio</button>
+    <button class="nb" onclick="showSec('personal')">Personal</button>
+    <button class="nb" onclick="showSec('jerarquia')">Jerarquía</button>
+    <button class="nb" onclick="showSec('casos')">Casos</button>
+    <button class="nb" onclick="showSec('investigaciones')">Investigaciones</button>
+    <button class="nb" onclick="showSec('criminalistica')">Criminalística</button>
+    <button class="nb" onclick="showSec('pruebas')">Pruebas</button>
+    <button class="nb" onclick="showSec('personas')">Imputados</button>
+    <button class="nb" onclick="showSec('documentos')">Documentos</button>
+    <button class="nb admin-only" onclick="showSec('bitacora')" style="display:none;">Bitácora</button>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="sec active" id="sec-dashboard">
+      <div class="eyebrow">Panel de control · CTI La Región RP</div>
+      <div class="stats">
+        <div class="stat bl"><div class="stat-l">Personal</div><div class="stat-n" id="s-personal">0</div><div class="stat-s">registrados</div></div>
+        <div class="stat gd"><div class="stat-l">Casos</div><div class="stat-n" id="s-casos">0</div><div class="stat-s">expedientes</div></div>
+        <div class="stat gr"><div class="stat-l">Investigaciones</div><div class="stat-n" id="s-inv">0</div><div class="stat-s">activas</div></div>
+        <div class="stat rd"><div class="stat-l">Urgentes</div><div class="stat-n" id="s-urg">0</div><div class="stat-s">prioritarios</div></div>
+        <div class="stat pu"><div class="stat-l">Evidencias</div><div class="stat-n" id="s-pruebas">0</div><div class="stat-s">archivadas</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;">
+        <div class="card"><div class="card-head" style="margin-bottom:12px;"><div class="card-title">Casos recientes</div><button class="btn-s" onclick="showSec('casos')" style="font-size:10px;padding:5px 10px;">Ver todos</button></div><div id="db-casos"><div class="empty">Sin casos</div></div></div>
+        <div class="card"><div class="card-title" style="margin-bottom:12px;">Actividad reciente</div><div id="db-logs"><div class="empty">Sin actividad</div></div></div>
+      </div>
+    </div>
+
+    <!-- PERSONAL -->
+    <div class="sec" id="sec-personal">
+      <div class="eyebrow">Gestión de personal · Registro y edición</div>
+      <div class="un-grid" id="un-grid"></div>
+      <div class="card">
+        <div class="card-head" style="margin-bottom:14px;">
+          <div class="card-title">Agentes registrados</div>
+          <div style="display:flex;gap:8px;" id="personal-admin-btns"></div>
+        </div>
+        <div class="abar">
+          <input class="inp inp-search" type="text" placeholder="Buscar nombre, placa o cargo..." oninput="renderPersonal()" id="s-pers">
+          <select class="sel" onchange="renderPersonal()" id="f-unidad"><option value="">Todas las unidades</option><option>Div. Investigación</option><option>Div. Criminalística</option><option>GRUTAC</option><option>Almacén EV.</option><option>Coop. Intl.</option><option>Unid. Fiscalías</option></select>
+          <select class="sel" onchange="renderPersonal()" id="f-estper"><option value="">Todos los estados</option><option>Activo</option><option>Suspendido</option><option>Inactivo</option></select>
+        </div>
+        <div id="list-personal"></div>
+      </div>
+    </div>
+
+    <!-- JERARQUÍA -->
+    <div class="sec" id="sec-jerarquia">
+      <div class="eyebrow">Escala jerárquica oficial · CTI Colombia</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;">Estructura de mando</div>
+          <div class="nivel-sep">Nivel Directivo Superior</div><div id="jer-directivo"></div>
+          <div class="nivel-sep">Nivel Directivo</div><div id="jer-directivo2"></div>
+          <div class="nivel-sep">Nivel Ejecutivo</div><div id="jer-ejecutivo"></div>
+          <div class="nivel-sep">Nivel de Jefatura</div><div id="jer-jefatura"></div>
+          <div class="nivel-sep">Nivel Investigativo</div><div id="jer-investigativo"></div>
+          <div class="nivel-sep">Nivel Criminológico</div><div id="jer-criminologico"></div>
+          <div class="nivel-sep">Nivel Técnico</div><div id="jer-tecnico"></div>
+          <div class="nivel-sep">Nivel Analítico</div><div id="jer-analitico"></div>
+          <div class="nivel-sep">Nivel Base</div><div id="jer-base"></div>
+        </div>
+        <div class="card"><div class="card-title" style="margin-bottom:14px;">Distribución de personal</div><div id="jer-dist"><div class="empty" style="padding:20px;">Sin personal</div></div></div>
+      </div>
+    </div>
+
+    <!-- CASOS -->
+    <div class="sec" id="sec-casos">
+      <div class="eyebrow">Gestión de expedientes · CTI</div>
+      <div class="abar">
+        <button class="btn-p" onclick="openM('m-caso')">+ Nuevo expediente</button>
+        <input class="inp inp-search" type="text" placeholder="Buscar caso..." oninput="renderCasos()" id="s-casos">
+        <select class="sel" onchange="renderCasos()" id="f-est-caso"><option value="">Todos los estados</option><option>Abierto</option><option>En proceso</option><option>Cerrado</option><option>Archivado</option></select>
+        <select class="sel" onchange="renderCasos()" id="f-tipo-caso"><option value="">Todos los delitos</option><option>Homicidio</option><option>Robo</option><option>Narcotráfico</option><option>Corrupción</option><option>Fraude</option><option>Extorsión</option><option>Secuestro</option><option>Terrorismo</option><option>Otro</option></select>
+      </div>
+      <div id="list-casos"></div>
+    </div>
+
+    <!-- INVESTIGACIONES -->
+    <div class="sec" id="sec-investigaciones">
+      <div class="eyebrow">Operaciones de investigación</div>
+      <div class="abar">
+        <button class="btn-p" onclick="openM('m-inv')">+ Nueva operación</button>
+        <input class="inp inp-search" type="text" placeholder="Buscar..." oninput="renderInv()" id="s-inv-s">
+        <select class="sel" onchange="renderInv()" id="f-inv"><option value="">Todos</option><option>Activa</option><option>Suspendida</option><option>Concluida</option></select>
+      </div>
+      <div id="list-inv"></div>
+    </div>
+
+    <!-- CRIMINALÍSTICA -->
+    <div class="sec" id="sec-criminalistica">
+      <div class="eyebrow">División de Criminalística · Informes periciales</div>
+      <div class="abar">
+        <button class="btn-p" onclick="openM('m-crim')">+ Nuevo informe</button>
+        <input class="inp inp-search" type="text" placeholder="Buscar..." oninput="renderCrim()" id="s-crim-s">
+        <select class="sel" onchange="renderCrim()" id="f-crim"><option value="">Todas las especialidades</option><option>Balística</option><option>Dactiloscopía</option><option>Toxicología</option><option>Medicina legal</option><option>Digital / Telemático</option><option>Documentología</option><option>Genética forense</option><option>Explosivos</option></select>
+      </div>
+      <div id="list-crim"></div>
+    </div>
+
+    <!-- PRUEBAS -->
+    <div class="sec" id="sec-pruebas">
+      <div class="eyebrow">Cadena de custodia · Evidencias</div>
+      <div class="abar">
+        <button class="btn-p" onclick="openM('m-prueba')">+ Subir evidencia</button>
+        <input class="inp inp-search" type="text" placeholder="Buscar..." oninput="renderPruebas()" id="s-pru">
+        <select class="sel" onchange="renderPruebas()" id="f-pru-tipo"><option value="">Todos los tipos</option><option>Foto</option><option>Video</option><option>Documento</option><option>Audio</option></select>
+      </div>
+      <div id="list-pruebas"></div>
+    </div>
+
+    <!-- IMPUTADOS -->
+    <div class="sec" id="sec-personas">
+      <div class="eyebrow">Registro de imputados, testigos y víctimas</div>
+      <div class="abar">
+        <button class="btn-p" onclick="openM('m-persona')">+ Registrar persona</button>
+        <input class="inp inp-search" type="text" placeholder="Buscar..." oninput="renderPersonas()" id="s-per-s">
+        <select class="sel" onchange="renderPersonas()" id="f-rol"><option value="">Todos</option><option>Sospechoso</option><option>Imputado</option><option>Testigo</option><option>Víctima</option></select>
+      </div>
+      <div id="list-personas"></div>
+    </div>
+
+    <!-- DOCUMENTOS -->
+    <div class="sec" id="sec-documentos">
+      <div class="eyebrow">Archivo documental oficial</div>
+      <div class="abar">
+        <button class="btn-p" onclick="openM('m-doc')">+ Nuevo documento</button>
+        <input class="inp inp-search" type="text" placeholder="Buscar..." oninput="renderDocs()" id="s-doc-s">
+      </div>
+      <div id="list-docs"></div>
+    </div>
+
+    <!-- BITACORA (solo admin) -->
+    <div class="sec" id="sec-bitacora">
+      <div class="eyebrow">Bitácora oficial del sistema</div>
+      <div class="card"><div id="full-logs"><div class="empty">Sin actividad</div></div></div>
+    </div>
+
+  </div>
+  <div class="foot"><div class="foot-t">CTI · Cuerpo Técnico de Investigación · La Región RP · Uso exclusivo del personal autorizado</div></div>
+</div>
+
+<!-- MODALES -->
+<div class="ov" id="m-personal">
+  <div class="modal">
+    <div class="modal-title">Registrar agente CTI</div>
+    <div class="frow"><div class="fg"><label class="fl">Nombre completo</label><input class="fi" id="pe-nom" placeholder="Nombre y apellidos"></div><div class="fg"><label class="fl">Placa / Badge</label><input class="fi" id="pe-placa" placeholder="CTI-0042"></div></div>
+    <div class="fg"><label class="fl">Cargo jerárquico</label><select class="fsel2" id="pe-cargo"><optgroup label="Nivel Directivo Superior"><option>Director General</option><option>Subdirector General</option><option>Director de Control Interno</option></optgroup><optgroup label="Nivel Directivo"><option>Director de Asuntos Jurídicos</option><option>Director Ejecutivo</option><option>Director de Seccional</option></optgroup><optgroup label="Nivel Ejecutivo"><option>Director de Área</option><option>Director de Unidad</option><option>Supervisor de Seccional</option></optgroup><optgroup label="Nivel de Jefatura"><option>Jefe de Sección</option><option>Jefe de Área</option><option>Jefe de Grupo</option><option>Jefe de Unidad</option><option>Supervisor de Investigación</option></optgroup><optgroup label="Nivel Investigativo"><option>Investigador de Análisis</option><option>Investigador Principal</option><option>Investigador Profesional</option></optgroup><optgroup label="Nivel Criminológico"><option>Criminólogo Principal</option><option>Criminólogo Profesional</option><option>Cadete Criminólogo</option></optgroup><optgroup label="Nivel Técnico"><option>Investigador Técnico</option><option>Investigador de Campo</option></optgroup><optgroup label="Nivel Analítico"><option>Analista Técnico</option><option>Analista</option></optgroup><optgroup label="Nivel Base"><option>Técnico en Investigación</option></optgroup></select></div>
+    <div class="frow"><div class="fg"><label class="fl">Unidad</label><select class="fsel2" id="pe-unidad"><option>Div. Investigación</option><option>Div. Criminalística</option><option>GRUTAC</option><option>Almacén EV.</option><option>Coop. Intl.</option><option>Unid. Fiscalías</option></select></div><div class="fg"><label class="fl">Estado</label><select class="fsel2" id="pe-est"><option>Activo</option><option>Suspendido</option><option>Inactivo</option></select></div></div>
+    <div class="fg"><label class="fl">Notas</label><textarea class="fta" id="pe-notas" placeholder="Especialización, notas internas..."></textarea></div>
+    <div class="modal-acts"><button class="btn-cnl" onclick="closeM('m-personal')">Cancelar</button><button class="btn-p" onclick="guardarPersonal()">Registrar agente</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-caso">
+  <div class="modal">
+    <div class="modal-title">Nuevo expediente CTI</div>
+    <div class="frow"><div class="fg"><label class="fl">N° expediente</label><input class="fi" id="c-num" placeholder="CTI-2025-001"></div><div class="fg"><label class="fl">Tipo de delito</label><select class="fsel2" id="c-tipo"><option>Homicidio</option><option>Robo</option><option>Narcotráfico</option><option>Corrupción</option><option>Fraude</option><option>Extorsión</option><option>Secuestro</option><option>Terrorismo</option><option>Otro</option></select></div></div>
+    <div class="fg"><label class="fl">Título</label><input class="fi" id="c-tit" placeholder="Descripción breve del caso"></div>
+    <div class="frow"><div class="fg"><label class="fl">Estado</label><select class="fsel2" id="c-est"><option>Abierto</option><option>En proceso</option><option>Cerrado</option><option>Archivado</option></select></div><div class="fg"><label class="fl">Prioridad</label><select class="fsel2" id="c-pri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div></div>
+    <div class="frow"><div class="fg"><label class="fl">Investigador asignado</label><input class="fi" id="c-inv" placeholder="Nombre"></div><div class="fg"><label class="fl">Unidad</label><select class="fsel2" id="c-unidad"><option>Div. Investigación</option><option>Div. Criminalística</option><option>GRUTAC</option><option>Coop. Intl.</option></select></div></div>
+    <div class="fg"><label class="fl">Descripción</label><textarea class="fta" id="c-desc"></textarea></div>
+    <div class="modal-acts"><button class="btn-cnl" onclick="closeM('m-caso')">Cancelar</button><button class="btn-p" onclick="guardarCaso()">Abrir expediente</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-inv">
+  <div class="modal">
+    <div class="modal-title">Nueva operación de investigación</div>
+    <div class="fg"><label class="fl">Nombre de la operación</label><input class="fi" id="i-nom" placeholder="Ej: Operación Trueno Negro"></div>
+    <div class="frow"><div class="fg"><label class="fl">Expediente relacionado</label><input class="fi" id="i-caso" placeholder="CTI-2025-001"></div><div class="fg"><label class="fl">Estado</label><select class="fsel2" id="i-est"><option>Activa</option><option>Suspendida</option><option>Concluida</option></select></div></div>
+    <div class="frow"><div class="fg"><label class="fl">Investigador líder</label><input class="fi" id="i-lid"></div><div class="fg"><label class="fl">Unidad</label><select class="fsel2" id="i-unidad"><option>Div. Investigación</option><option>GRUTAC</option><option>Div. Criminalística</option><option>Coop. Intl.</option></select></div></div>
+    <div class="fg"><label class="fl">Objetivo</label><textarea class="fta" id="i-obj"></textarea></div>
+    <div class="fg"><label class="fl">Evidencias iniciales</label><input class="fi" id="i-ev" placeholder="Ej: CCTV, Testimonio, Registros"></div>
+    <div class="modal-acts"><button class="btn-cnl" onclick="closeM('m-inv')">Cancelar</button><button class="btn-p" onclick="guardarInv()">Iniciar operación</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-crim">
+  <div class="modal">
+    <div class="modal-title">Informe pericial · Criminalística</div>
+    <div class="fg"><label class="fl">Título</label><input class="fi" id="cr-tit"></div>
+    <div class="frow"><div class="fg"><label class="fl">Especialidad</label><select class="fsel2" id="cr-esp"><option>Balística</option><option>Dactiloscopía</option><option>Toxicología</option><option>Medicina legal</option><option>Digital / Telemático</option><option>Documentología</option><option>Genética forense</option><option>Explosivos</option></select></div><div class="fg"><label class="fl">Caso</label><input class="fi" id="cr-caso"></div></div>
+    <div class="fg"><label class="fl">Perito responsable</label><input class="fi" id="cr-per"></div>
+    <div class="fg"><label class="fl">Hallazgos y conclusiones</label><textarea class="fta" id="cr-hall"></textarea></div>
+    <div class="fg"><label class="fl">Resultado</label><select class="fsel2" id="cr-res"><option>Pendiente</option><option>Confirmado</option><option>Descartado</option><option>Inconcluso</option></select></div>
+    <div class="modal-acts"><button class="btn-cnl" onclick="closeM('m-crim')">Cancelar</button><button class="btn-p" onclick="guardarCrim()">Guardar informe</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-prueba">
+  <div class="modal">
+    <div class="modal-title">Archivar evidencia · Cadena de custodia</div>
+    <div class="fg"><label class="fl">Descripción de la evidencia</label><input class="fi" id="pr-nom"></div>
+    <div class="frow"><div class="fg"><label class="fl">Tipo</label><select class="fsel2" id="pr-tipo"><option>Foto</option><option>Video</option><option>Documento</option><option>Audio</option></select></div><div class="fg"><label class="fl">Expediente</label><input class="fi" id="pr-caso"></div></div>
+    <div class="fg"><label class="fl">Unidad que recopiló</label><select class="fsel2" id="pr-unidad"><option>Div. Criminalística</option><option>Div. Investigación</option><option>GRUTAC</option><option>Almacén EV.</option></select></div>
+    <div class="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="e=>e.preventDefault()" ondrop="dropFile(event)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 8px;display:block;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <div class="upload-txt">Arrastra o haz clic para subir archivo</div>
+      <div class="upload-sub">Fotos · Videos · Documentos · Audio</div>
+    </div>
+    <input type="file" id="file-input" style="display:none" onchange="handleFile(event)">
+    <div id="preview-wrap"></div>
+    <div class="fg"><label class="fl">Notas de custodia</label><textarea class="fta" id="pr-notas" style="min-height:50px;"></textarea></div>
+    <div class="modal-acts"><button class="btn-cnl" onclick="closeM('m-prueba');resetPrueba()">Cancelar</button><button class="btn-p" onclick="guardarPrueba()">Archivar evidencia</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-persona">
+  <div class="modal">
+    <div class="modal-title">Registrar persona</div>
+    <div class="frow"><div class="fg"><label class="fl">Nombre</label><input class="fi" id="p-nom"></div><div class="fg"><label class="fl">ID ciudadano</label><input class="fi" id="p-id"></div></div>
+    <div class="frow"><div class="fg"><label class="fl">Rol</label><select class="fsel2" id="p-rol"><option>Sospechoso</option><option>Imputado</option><option>Testigo</option><option>Víctima</option></select></div><div class="fg"><label class="fl">Expediente</label><input class="fi" id="p-caso"></div></div>
+    <div class="fg"><label class="fl">Antecedentes / Notas</label><textarea class="fta" id="p-notas"></textarea></div>
+    <div class="modal-acts"><button class="btn-cnl" onclick="closeM('m-persona')">Cancelar</button><button class="btn-p" onclick="guardarPersona()">Registrar</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-doc">
+  <div class="modal">
+    <div class="modal-title">Nuevo documento oficial</div>
+    <div class="fg"><label class="fl">Título</label><input class="fi" id="d-tit"></div>
+    <div class="frow"><div class="fg"><label class="fl">Tipo</label><select class="fsel2" id="d-tipo"><option>Orden de allanamiento</option><option>Orden de captura</option><option>Informe de campo</option><option>Acta de incautación</option><option>Informe pericial</option><option>Declaración</option><option>Oficio</option><option>Otro</option></select></div><div class="fg"><label class="fl">Expediente</label><input class="fi" id="d-caso"></div></div>
+    <div class="fg"><label class="fl">Contenido</label><textarea class="fta" id="d-cont"></textarea></div>
+    <div class="fg"><label class="fl">Emitido por</label><input class="fi" id="d-emis"></div>
+    <div class="modal-acts"><button class="btn-cnl" onclick="closeM('m-doc')">Cancelar</button><button class="btn-p" onclick="guardarDoc()">Guardar</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-evver">
+  <div class="modal" style="max-width:560px;">
+    <div class="card-head" style="margin-bottom:14px;"><div class="modal-title" id="ev-ver-tit" style="margin-bottom:0;font-size:15px;"></div><button class="btn-cnl" onclick="closeM('m-evver')" style="padding:5px 10px;font-size:11px;">Cerrar</button></div>
+    <div id="ev-ver-content"></div>
+  </div>
+</div>
+
+<script>
+// ========== CONFIG ==========
+const ADMIN_PLACA = 'SUBDIRECTOR-001';
+const ADMIN_NOMBRE = 'Sebas Rodriguez';
+const ADMIN_CARGO = 'Subdirector General';
+
+// ========== STATE ==========
+let currentUser = null;
+let DB = { personal:[], casos:[], inv:[], crim:[], pruebas:[], personas:[], docs:[], logs:[] };
+let pendingFile = null;
+let syncInterval = null;
+
+const CARGOS_OPT = `<optgroup label="Nivel Directivo Superior"><option>Director General</option><option>Subdirector General</option><option>Director de Control Interno</option></optgroup><optgroup label="Nivel Directivo"><option>Director de Asuntos Jurídicos</option><option>Director Ejecutivo</option><option>Director de Seccional</option></optgroup><optgroup label="Nivel Ejecutivo"><option>Director de Área</option><option>Director de Unidad</option><option>Supervisor de Seccional</option></optgroup><optgroup label="Nivel de Jefatura"><option>Jefe de Sección</option><option>Jefe de Área</option><option>Jefe de Grupo</option><option>Jefe de Unidad</option><option>Supervisor de Investigación</option></optgroup><optgroup label="Nivel Investigativo"><option>Investigador de Análisis</option><option>Investigador Principal</option><option>Investigador Profesional</option></optgroup><optgroup label="Nivel Criminológico"><option>Criminólogo Principal</option><option>Criminólogo Profesional</option><option>Cadete Criminólogo</option></optgroup><optgroup label="Nivel Técnico"><option>Investigador Técnico</option><option>Investigador de Campo</option></optgroup><optgroup label="Nivel Analítico"><option>Analista Técnico</option><option>Analista</option></optgroup><optgroup label="Nivel Base"><option>Técnico en Investigación</option></optgroup>`;
+
+const JERARQUIA_DEF = [
+  {nivel:'directivo',cargo:'Director General',color:'#C9A84C'},
+  {nivel:'directivo',cargo:'Subdirector General',color:'#C9A84C',esYo:true},
+  {nivel:'directivo',cargo:'Director de Control Interno',color:'#C9A84C'},
+  {nivel:'directivo2',cargo:'Director de Asuntos Jurídicos',color:'#93C5FD'},
+  {nivel:'directivo2',cargo:'Director Ejecutivo',color:'#93C5FD'},
+  {nivel:'directivo2',cargo:'Director de Seccional',color:'#93C5FD'},
+  {nivel:'ejecutivo',cargo:'Director de Área',color:'#FCD34D'},
+  {nivel:'ejecutivo',cargo:'Director de Unidad',color:'#FCD34D'},
+  {nivel:'ejecutivo',cargo:'Supervisor de Seccional',color:'#FCD34D'},
+  {nivel:'jefatura',cargo:'Jefe de Sección',color:'#C4B5FD'},
+  {nivel:'jefatura',cargo:'Jefe de Área',color:'#C4B5FD'},
+  {nivel:'jefatura',cargo:'Jefe de Grupo',color:'#C4B5FD'},
+  {nivel:'jefatura',cargo:'Jefe de Unidad',color:'#C4B5FD'},
+  {nivel:'jefatura',cargo:'Supervisor de Investigación',color:'#C4B5FD'},
+  {nivel:'investigativo',cargo:'Investigador de Análisis',color:'#6EE7B7'},
+  {nivel:'investigativo',cargo:'Investigador Principal',color:'#6EE7B7'},
+  {nivel:'investigativo',cargo:'Investigador Profesional',color:'#6EE7B7'},
+  {nivel:'criminologico',cargo:'Criminólogo Principal',color:'#FCA5A5'},
+  {nivel:'criminologico',cargo:'Criminólogo Profesional',color:'#FCA5A5'},
+  {nivel:'criminologico',cargo:'Cadete Criminólogo',color:'#FCA5A5'},
+  {nivel:'tecnico',cargo:'Investigador Técnico',color:'#9CA3AF'},
+  {nivel:'tecnico',cargo:'Investigador de Campo',color:'#9CA3AF'},
+  {nivel:'analitico',cargo:'Analista Técnico',color:'#6B7280'},
+  {nivel:'analitico',cargo:'Analista',color:'#6B7280'},
+  {nivel:'base',cargo:'Técnico en Investigación',color:'#4B5563'},
+];
+
+// ========== STORAGE ==========
+async function saveDB() {
+  try { await window.storage.set('cti-db', JSON.stringify(DB), true); } catch(e) { console.error('Save error',e); }
+}
+async function loadDB() {
+  try {
+    const r = await window.storage.get('cti-db', true);
+    if(r && r.value) { DB = JSON.parse(r.value); }
+  } catch(e) { console.log('No hay datos previos, iniciando vacío'); }
+}
+async function loadAndRefresh() {
+  await loadDB();
+  refreshAll();
+}
+
+// ========== AUTH ==========
+async function tryLogin() {
+  const placa = document.getElementById('login-placa').value.trim().toUpperCase();
+  const nombre = document.getElementById('login-nombre').value.trim();
+  const err = document.getElementById('login-err');
+  if(!placa || !nombre) { err.style.display='block'; err.textContent='Ingresa tu placa y nombre.'; return; }
+  showLoading('Verificando acceso...');
+  await loadDB();
+  if(placa === ADMIN_PLACA.toUpperCase()) {
+    currentUser = { placa: ADMIN_PLACA, nombre: ADMIN_NOMBRE, cargo: ADMIN_CARGO, esAdmin: true };
+    enterApp();
+    return;
+  }
+  const agente = DB.personal.find(p => p.placa && p.placa.toUpperCase() === placa);
+  if(!agente) { hideLoading(); err.style.display='block'; err.textContent='Placa no autorizada. Contacta al Subdirector General.'; return; }
+  if(agente.estado === 'Inactivo' || agente.estado === 'Suspendido') { hideLoading(); err.style.display='block'; err.textContent=`Acceso denegado. Estado: ${agente.estado}.`; return; }
+  currentUser = { placa: agente.placa, nombre: agente.nom, cargo: agente.cargo, esAdmin: false };
+  log(`Acceso al sistema: ${agente.nom} (${agente.placa})`);
+  await saveDB();
+  enterApp();
+}
+async function tryAdminLogin() {
+  const placa = prompt('Placa de administrador:','');
+  if(!placa) return;
+  if(placa.trim().toUpperCase() === ADMIN_PLACA.toUpperCase()) {
+    showLoading('Acceso de administrador...');
+    await loadDB();
+    currentUser = { placa: ADMIN_PLACA, nombre: ADMIN_NOMBRE, cargo: ADMIN_CARGO, esAdmin: true };
+    enterApp();
+  } else { alert('Placa incorrecta.'); }
+}
+function enterApp() {
+  hideLoading();
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('login-err').style.display='none';
+  const app = document.getElementById('app');
+  app.style.display='flex';
+  document.getElementById('hdr-name').textContent = currentUser.nombre;
+  document.getElementById('hdr-role').textContent = currentUser.esAdmin ? 'Subdirector General · Admin' : currentUser.cargo;
+  if(currentUser.esAdmin) {
+    document.querySelectorAll('.admin-only').forEach(e=>e.style.display='');
+    document.getElementById('personal-admin-btns').innerHTML = `<button class="btn-p" onclick="openM('m-personal')">+ Registrar agente</button>`;
+  }
+  refreshAll();
+  syncInterval = setInterval(syncData, 15000);
+}
+function logout() {
+  currentUser = null;
+  if(syncInterval) clearInterval(syncInterval);
+  document.getElementById('app').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('login-placa').value='';
+  document.getElementById('login-nombre').value='';
+}
+async function syncData() {
+  await loadDB();
+  refreshAll();
+}
+
+// ========== UI UTILS ==========
+function showLoading(txt) { document.getElementById('loading-txt').textContent=txt||'Cargando...'; document.getElementById('loading-ov').classList.add('show'); }
+function hideLoading() { document.getElementById('loading-ov').classList.remove('show'); }
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+function tnow(){const d=new Date();return d.toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});}
+function log(m){DB.logs.unshift({t:tnow(),m,u:currentUser?.nombre||'Sistema'});if(DB.logs.length>100)DB.logs.pop();}
+
+function ebadge(e) {
+  const m={'Abierto':'bdg-bl','En proceso':'bdg-gd','Cerrado':'bdg-gr','Archivado':'bdg-gy','Urgente':'bdg-rd','Alta':'bdg-gd','Normal':'bdg-gy','Activa':'bdg-bl','Suspendida':'bdg-gd','Concluida':'bdg-gr','Sospechoso':'bdg-rd','Imputado':'bdg-pu','Testigo':'bdg-bl','Víctima':'bdg-gd','Activo':'bdg-gr','Suspendido':'bdg-gd','Inactivo':'bdg-gy','Confirmado':'bdg-gr','Pendiente':'bdg-gd','Descartado':'bdg-rd','Inconcluso':'bdg-gy','Foto':'bdg-bl','Video':'bdg-pu','Documento':'bdg-gd','Audio':'bdg-te','GRUTAC':'bdg-rd','Div. Investigación':'bdg-bl','Div. Criminalística':'bdg-gd','Almacén EV.':'bdg-gy','Coop. Intl.':'bdg-te','Unid. Fiscalías':'bdg-gr'};
+  return `<span class="bdg ${m[e]||'bdg-gy'}">${e}</span>`;
+}
+
+function showSec(id) {
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const map={dashboard:0,personal:1,jerarquia:2,casos:3,investigaciones:4,criminalistica:5,pruebas:6,personas:7,documentos:8,bitacora:9};
+  const btns=document.querySelectorAll('.nb');
+  if(map[id]!==undefined && btns[map[id]]) btns[map[id]].classList.add('active');
+  const fn={dashboard:renderDB,personal:renderPersonal,jerarquia:renderJerarquia,casos:renderCasos,investigaciones:renderInv,criminalistica:renderCrim,pruebas:renderPruebas,personas:renderPersonas,documentos:renderDocs,bitacora:renderBitacora};
+  if(fn[id]) fn[id]();
+}
+
+function refreshAll() {
+  renderDB(); renderPersonal(); renderJerarquia(); renderUnidades();
+  const secActive = document.querySelector('.sec.active');
+  if(secActive) {
+    const id = secActive.id.replace('sec-','');
+    const fn={casos:renderCasos,investigaciones:renderInv,criminalistica:renderCrim,pruebas:renderPruebas,personas:renderPersonas,documentos:renderDocs,bitacora:renderBitacora};
+    if(fn[id]) fn[id]();
+  }
+}
+
+// ========== DASHBOARD ==========
+function renderDB() {
+  document.getElementById('s-personal').textContent = DB.personal.length;
+  document.getElementById('s-casos').textContent = DB.casos.length;
+  document.getElementById('s-inv').textContent = DB.inv.filter(i=>i.estado==='Activa').length;
+  document.getElementById('s-urg').textContent = DB.casos.filter(c=>c.prioridad==='Urgente').length;
+  document.getElementById('s-pruebas').textContent = DB.pruebas.length;
+  const dc = document.getElementById('db-casos');
+  dc.innerHTML = !DB.casos.length ? '<div class="empty">Sin casos registrados</div>' :
+    DB.casos.slice(0,5).map(c=>`<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);"><div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text);">${c.num} — ${c.tit}</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">${c.tipo}</div></div>${ebadge(c.estado)}${ebadge(c.prioridad)}</div>`).join('');
+  const dl = document.getElementById('db-logs');
+  dl.innerHTML = !DB.logs.length ? '<div class="empty">Sin actividad</div>' :
+    DB.logs.slice(0,6).map(l=>`<div class="log-e"><div class="log-t">${l.t} · ${l.u||''}</div><div class="log-m">${l.m}</div></div>`).join('');
+}
+
+// ========== PERSONAL ==========
+async function guardarPersonal() {
+  const nom = document.getElementById('pe-nom').value.trim();
+  const placa = document.getElementById('pe-placa').value.trim();
+  if(!nom||!placa){alert('Nombre y placa son obligatorios');return;}
+  const p = {id:uid(),nom,placa,cargo:document.getElementById('pe-cargo').value,unidad:document.getElementById('pe-unidad').value,estado:document.getElementById('pe-est').value,notas:document.getElementById('pe-notas').value,historial:[{fecha:tnow(),cambio:'Registro inicial · '+document.getElementById('pe-cargo').value}]};
+  DB.personal.unshift(p);
+  log(`Agente registrado: ${nom} · ${p.cargo} · Placa: ${placa}`);
+  await saveDB();
+  closeM('m-personal');
+  ['pe-nom','pe-placa','pe-notas'].forEach(x=>document.getElementById(x).value='');
+  renderPersonal(); renderDB(); renderUnidades();
+}
+
+function toggleEdit(id){
+  const card=document.getElementById('card-'+id);
+  const form=document.getElementById('form-'+id);
+  const isEditing=card.classList.contains('editing');
+  document.querySelectorAll('.per-card.editing').forEach(c=>{c.classList.remove('editing');const f=c.querySelector('.per-edit-form');if(f)f.style.display='none';});
+  if(!isEditing){card.classList.add('editing');form.style.display='block';}
+}
+
+async function guardarEdicion(id) {
+  const p = DB.personal.find(x=>x.id===id); if(!p) return;
+  const campos = {
+    nom: document.getElementById('edit-nom-'+id).value.trim(),
+    placa: document.getElementById('edit-placa-'+id).value.trim(),
+    cargo: document.getElementById('edit-cargo-'+id).value,
+    unidad: document.getElementById('edit-unidad-'+id).value,
+    estado: document.getElementById('edit-estado-'+id).value,
+    notas: document.getElementById('edit-notas-'+id).value,
+  };
+  const cambios = [];
+  if(campos.nom!==p.nom) cambios.push(`Nombre: ${p.nom}→${campos.nom}`);
+  if(campos.placa!==p.placa) cambios.push(`Placa: ${p.placa||'—'}→${campos.placa||'—'}`);
+  if(campos.cargo!==p.cargo) cambios.push(`Cargo: ${p.cargo}→${campos.cargo}`);
+  if(campos.unidad!==p.unidad) cambios.push(`Unidad: ${p.unidad}→${campos.unidad}`);
+  if(campos.estado!==p.estado) cambios.push(`Estado: ${p.estado}→${campos.estado}`);
+  if(cambios.length>0){p.historial=p.historial||[];p.historial.unshift({fecha:tnow(),cambio:cambios.join(' | ')});}
+  Object.assign(p, campos);
+  if(cambios.length>0) log(`Agente ${p.nom} actualizado: ${cambios.join(', ')}`);
+  await saveDB();
+  renderPersonal(); renderDB(); renderUnidades();
+}
+
+async function delPersonal(id){
+  const p=DB.personal.find(x=>x.id===id);
+  if(confirm(`¿Eliminar a ${p?.nom} del registro?`)){
+    DB.personal=DB.personal.filter(x=>x.id!==id);
+    log(`Agente ${p?.nom||''} eliminado`);
+    await saveDB(); renderPersonal(); renderDB(); renderUnidades();
+  }
+}
+
+function renderPersonal() {
+  const q=(document.getElementById('s-pers')?.value||'').toLowerCase();
+  const fu=document.getElementById('f-unidad')?.value||'';
+  const fe=document.getElementById('f-estper')?.value||'';
+  const f=DB.personal.filter(p=>(!q||p.nom.toLowerCase().includes(q)||(p.placa||'').toLowerCase().includes(q)||p.cargo.toLowerCase().includes(q))&&(!fu||p.unidad===fu)&&(!fe||p.estado===fe));
+  const el=document.getElementById('list-personal'); if(!el) return;
+  const isAdmin = currentUser?.esAdmin;
+  if(!f.length){el.innerHTML='<div class="empty">Sin agentes registrados</div>';return;}
+  el.innerHTML=f.map(p=>{
+    const hist=(p.historial&&p.historial.length>1)?p.historial.slice(0,5).map(h=>`<div class="hist-item"><span class="hist-date">${h.fecha}</span>${h.cambio}</div>`).join(''):'';
+    const editBtn = isAdmin ? `<button class="btn-ed" onclick="toggleEdit('${p.id}')">✏ Editar</button><button class="btn-del" onclick="delPersonal('${p.id}')">Eliminar</button>` : '';
+    const editForm = isAdmin ? `
+      <div class="per-edit-form" id="form-${p.id}" style="display:none;">
+        <div class="frow">
+          <div><label class="fl">Nombre</label><input class="fi" id="edit-nom-${p.id}" value="${p.nom}"></div>
+          <div><label class="fl">Placa / Badge</label><input class="fi" id="edit-placa-${p.id}" value="${p.placa||''}"></div>
+        </div>
+        <div class="fg"><label class="fl">Cargo jerárquico</label><select class="fsel2" id="edit-cargo-${p.id}">${CARGOS_OPT}</select></div>
+        <div class="frow">
+          <div><label class="fl">Unidad</label><select class="fsel2" id="edit-unidad-${p.id}"><option>Div. Investigación</option><option>Div. Criminalística</option><option>GRUTAC</option><option>Almacén EV.</option><option>Coop. Intl.</option><option>Unid. Fiscalías</option></select></div>
+          <div><label class="fl">Estado</label><select class="fsel2" id="edit-estado-${p.id}"><option>Activo</option><option>Suspendido</option><option>Inactivo</option></select></div>
+        </div>
+        <div class="fg"><label class="fl">Notas</label><textarea class="fta" id="edit-notas-${p.id}" style="min-height:50px;">${p.notas||''}</textarea></div>
+        <div class="edit-acts">
+          <button class="btn-save" onclick="guardarEdicion('${p.id}')">💾 Guardar cambios</button>
+          <button class="btn-cnl" onclick="toggleEdit('${p.id}')">Cancelar</button>
+        </div>
+        ${hist?`<div class="historial"><div class="hist-tit">Historial de cambios</div>${hist}</div>`:''}
+      </div>` : '';
+    return `<div class="per-card" id="card-${p.id}">
+      <div class="per-view">
+        <div class="avatar">${p.nom.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}</div>
+        <div class="per-info">
+          <div class="per-name">${p.nom} ${p.nom===ADMIN_NOMBRE?'<span style="font-size:10px;color:var(--gold);border:1px solid rgba(201,168,76,0.4);padding:1px 6px;border-radius:3px;margin-left:4px;">SUBDIRECTOR</span>':''}</div>
+          <div class="per-role">${p.cargo} · ${p.unidad}</div>
+          <div class="per-meta">Placa: <span style="color:var(--text2);">${p.placa||'—'}</span>${p.notas?' · '+p.notas.slice(0,50):''}</div>
+        </div>
+        <div class="per-acts">${ebadge(p.estado)}${editBtn}</div>
+      </div>
+      ${editForm}
+    </div>`;
+  }).join('');
+  if(isAdmin) {
+    f.forEach(p=>{
+      const cs=document.getElementById('edit-cargo-'+p.id);
+      const us=document.getElementById('edit-unidad-'+p.id);
+      const es=document.getElementById('edit-estado-'+p.id);
+      if(cs)cs.value=p.cargo;
+      if(us)us.value=p.unidad;
+      if(es)es.value=p.estado;
+    });
+  }
+}
+
+// ========== UNIDADES ==========
+function renderUnidades() {
+  const unidades = [
+    {key:'Div. Investigación',label:'Div. Investigación',full:'División de Investigación',color:'#2563EB'},
+    {key:'Div. Criminalística',label:'Criminalística',full:'División de Criminalística',color:'#C9A84C'},
+    {key:'GRUTAC',label:'GRUTAC',full:'Grupo Táctico Élite',color:'#DC2626'},
+    {key:'Almacén EV.',label:'Almacén EV.',full:'Cadena de Custodia',color:'#7C3AED'},
+    {key:'Coop. Intl.',label:'Coop. Intl.',full:'Cooperación Internacional',color:'#0D9488'},
+    {key:'Unid. Fiscalías',label:'Unid. Fiscalías',full:'Fiscalías Destacadas',color:'#16A34A'},
+  ];
+  const el = document.getElementById('un-grid'); if(!el) return;
+  el.innerHTML = unidades.map(u=>`<div class="un-card" style="border-left-color:${u.color};"><div class="un-name">${u.label}</div><div class="un-full">${u.full}</div><div class="un-n">${DB.personal.filter(p=>p.unidad===u.key).length}</div><div class="un-l">efectivos</div></div>`).join('');
+}
+
+// ========== JERARQUÍA ==========
+function renderJerarquia() {
+  const niveles=['directivo','directivo2','ejecutivo','jefatura','investigativo','criminologico','tecnico','analitico','base'];
+  niveles.forEach(niv=>{
+    const el=document.getElementById('jer-'+niv); if(!el) return;
+    const items=JERARQUIA_DEF.filter(j=>j.nivel===niv);
+    el.innerHTML=items.map(j=>{
+      const count=DB.personal.filter(p=>p.cargo===j.cargo).length;
+      const yo=j.esYo?`<span class="yo-tag">TÚ</span>`:'';
+      return `<div class="jer-row ${j.esYo?'yo':''}">
+        <div class="jer-dot" style="background:${j.color};opacity:0.8;"></div>
+        <div class="jer-cargo ${j.esYo?'yo':''}">${j.cargo}${yo}</div>
+        <div class="jer-count">${count>0?count+' ag.':''}</div>
+      </div>`;
+    }).join('');
+  });
+  const el2=document.getElementById('jer-dist'); if(!el2) return;
+  if(!DB.personal.length){el2.innerHTML='<div class="empty" style="padding:20px;">Sin personal registrado</div>';return;}
+  const grupos={};
+  DB.personal.forEach(p=>{grupos[p.cargo]=(grupos[p.cargo]||0)+1;});
+  el2.innerHTML=Object.entries(grupos).sort((a,b)=>b[1]-a[1]).map(([cargo,n])=>`<div style="display:flex;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);"><div style="flex:1;font-size:13px;color:var(--text);">${cargo}</div><div style="font-size:14px;color:var(--gold);font-weight:600;">${n}</div></div>`).join('');
+}
+
+// ========== CASOS ==========
+async function guardarCaso(){
+  const num=document.getElementById('c-num').value.trim(),tit=document.getElementById('c-tit').value.trim();
+  if(!num||!tit){alert('N° y título son obligatorios');return;}
+  const c={id:uid(),num,tit,tipo:document.getElementById('c-tipo').value,estado:document.getElementById('c-est').value,prioridad:document.getElementById('c-pri').value,inv:document.getElementById('c-inv').value,unidad:document.getElementById('c-unidad').value,desc:document.getElementById('c-desc').value,creadoPor:currentUser.nombre,creado:tnow()};
+  DB.casos.unshift(c);log(`Expediente ${num} abierto: "${tit}"`);
+  await saveDB();closeM('m-caso');['c-num','c-tit','c-inv','c-desc'].forEach(x=>document.getElementById(x).value='');renderDB();renderCasos();
+}
+function renderCasos(){
+  const q=(document.getElementById('s-casos')?.value||'').toLowerCase(),fe=document.getElementById('f-est-caso')?.value||'',ft=document.getElementById('f-tipo-caso')?.value||'';
+  const f=DB.casos.filter(c=>(!q||c.tit.toLowerCase().includes(q)||c.num.toLowerCase().includes(q))&&(!fe||c.estado===fe)&&(!ft||c.tipo===ft));
+  const el=document.getElementById('list-casos'); if(!el) return;
+  el.innerHTML=!f.length?'<div class="empty">Sin expedientes</div>':f.map(c=>`<div class="card"><div class="card-head"><div><div class="card-title">${c.num} — ${c.tit}</div><div class="card-sub">${c.tipo} · ${c.unidad||''}</div></div><div style="display:flex;gap:6px;align-items:center;">${ebadge(c.estado)}${ebadge(c.prioridad)}${currentUser?.esAdmin?`<button class="btn-del" onclick="delCaso('${c.id}')">Eliminar</button>`:''}</div></div><div class="dgrid"><div><div class="dk">Investigador</div><div class="dv">${c.inv||'—'}</div></div><div><div class="dk">Registrado por</div><div class="dv">${c.creadoPor||'—'}</div></div></div>${c.desc?`<div style="font-size:12px;color:var(--text2);margin-top:8px;padding:8px 12px;background:var(--bg3);border-radius:4px;border-left:2px solid var(--border2);">${c.desc.slice(0,200)}</div>`:''}<div style="margin-top:8px;font-size:11px;color:var(--text3);">Apertura: ${c.creado}</div></div>`).join('');
+}
+async function delCaso(id){const c=DB.casos.find(x=>x.id===id);if(confirm('¿Eliminar expediente?')){DB.casos=DB.casos.filter(x=>x.id!==id);log(`Expediente ${c?.num||''} eliminado`);await saveDB();renderCasos();renderDB();}}
+
+// ========== INVESTIGACIONES ==========
+async function guardarInv(){
+  const nom=document.getElementById('i-nom').value.trim();if(!nom){alert('Nombre obligatorio');return;}
+  const i={id:uid(),nom,caso:document.getElementById('i-caso').value,estado:document.getElementById('i-est').value,lider:document.getElementById('i-lid').value,unidad:document.getElementById('i-unidad').value,obj:document.getElementById('i-obj').value,ev:document.getElementById('i-ev').value,creadoPor:currentUser.nombre,creado:tnow()};
+  DB.inv.unshift(i);log(`Operación "${nom}" iniciada por ${currentUser.nombre}`);await saveDB();closeM('m-inv');['i-nom','i-caso','i-lid','i-obj','i-ev'].forEach(x=>document.getElementById(x).value='');renderInv();renderDB();
+}
+function renderInv(){
+  const q=(document.getElementById('s-inv-s')?.value||'').toLowerCase(),fe=document.getElementById('f-inv')?.value||'';
+  const f=DB.inv.filter(i=>(!q||i.nom.toLowerCase().includes(q))&&(!fe||i.estado===fe));
+  const el=document.getElementById('list-inv'); if(!el) return;
+  el.innerHTML=!f.length?'<div class="empty">Sin operaciones</div>':f.map(i=>`<div class="card"><div class="card-head"><div><div class="card-title">${i.nom}</div><div class="card-sub">${i.lider?'Lider: '+i.lider:''}${i.caso?' · Expediente: '+i.caso:''}</div></div><div style="display:flex;gap:6px;align-items:center;">${ebadge(i.estado)}${ebadge(i.unidad)}${currentUser?.esAdmin?`<button class="btn-del" onclick="delInv('${i.id}')">Eliminar</button>`:''}</div></div>${i.obj?`<div style="font-size:12px;color:var(--text2);margin:8px 0;">${i.obj}</div>`:''}${i.ev?`<div style="margin-top:6px;">${i.ev.split(',').map(e=>`<span class="tag">${e.trim()}</span>`).join('')}</div>`:''}<div style="margin-top:8px;font-size:11px;color:var(--text3);">Por: ${i.creadoPor||'—'} · ${i.creado}</div></div>`).join('');
+}
+async function delInv(id){if(confirm('¿Eliminar?')){DB.inv=DB.inv.filter(x=>x.id!==id);await saveDB();renderInv();renderDB();}}
+
+// ========== CRIMINALÍSTICA ==========
+async function guardarCrim(){
+  const tit=document.getElementById('cr-tit').value.trim();if(!tit){alert('Título obligatorio');return;}
+  const c={id:uid(),tit,esp:document.getElementById('cr-esp').value,caso:document.getElementById('cr-caso').value,perito:document.getElementById('cr-per').value,hallazgos:document.getElementById('cr-hall').value,resultado:document.getElementById('cr-res').value,creadoPor:currentUser.nombre,creado:tnow()};
+  DB.crim.unshift(c);log(`Informe pericial "${tit}" registrado`);await saveDB();closeM('m-crim');['cr-tit','cr-caso','cr-per','cr-hall'].forEach(x=>document.getElementById(x).value='');renderCrim();
+}
+function renderCrim(){
+  const q=(document.getElementById('s-crim-s')?.value||'').toLowerCase(),fe=document.getElementById('f-crim')?.value||'';
+  const f=DB.crim.filter(c=>(!q||c.tit.toLowerCase().includes(q))&&(!fe||c.esp===fe));
+  const el=document.getElementById('list-crim'); if(!el) return;
+  el.innerHTML=!f.length?'<div class="empty">Sin informes periciales</div>':f.map(c=>`<div class="card"><div class="card-head"><div><div class="card-title">${c.tit}</div><div class="card-sub">${c.esp}${c.perito?' · '+c.perito:''}${c.caso?' · Caso: '+c.caso:''}</div></div><div style="display:flex;gap:6px;">${ebadge(c.resultado)}${currentUser?.esAdmin?`<button class="btn-del" onclick="delCrim('${c.id}')">Eliminar</button>`:''}</div></div>${c.hallazgos?`<div style="font-size:12px;color:var(--text2);margin-top:10px;padding:10px 12px;background:var(--bg3);border-radius:4px;border-left:2px solid var(--gold);">${c.hallazgos.slice(0,250)}</div>`:''}<div style="margin-top:8px;font-size:11px;color:var(--text3);">Por: ${c.creadoPor||'—'} · ${c.creado}</div></div>`).join('');
+}
+async function delCrim(id){if(confirm('¿Eliminar?')){DB.crim=DB.crim.filter(x=>x.id!==id);await saveDB();renderCrim();}}
+
+// ========== PRUEBAS ==========
+function dropFile(e){e.preventDefault();if(e.dataTransfer.files.length)processFile(e.dataTransfer.files[0]);}
+function handleFile(e){if(e.target.files.length)processFile(e.target.files[0]);}
+function processFile(file){
+  pendingFile={name:file.name,size:file.size,type:file.type};
+  const pw=document.getElementById('preview-wrap');
+  const reader=new FileReader();
+  if(file.type.startsWith('image/')){reader.onload=e=>{pendingFile.dataUrl=e.target.result;pw.innerHTML=`<img src="${e.target.result}" style="width:100%;max-height:200px;object-fit:contain;border-radius:5px;margin-top:8px;">`;};reader.readAsDataURL(file);}
+  else if(file.type.startsWith('video/')){reader.onload=e=>{pendingFile.dataUrl=e.target.result;pw.innerHTML=`<video src="${e.target.result}" controls style="width:100%;border-radius:5px;margin-top:8px;max-height:180px;"></video>`;};reader.readAsDataURL(file);}
+  else if(file.type.startsWith('audio/')){reader.onload=e=>{pendingFile.dataUrl=e.target.result;pw.innerHTML=`<audio src="${e.target.result}" controls style="width:100%;margin-top:8px;"></audio>`;};reader.readAsDataURL(file);}
+  else{pendingFile.dataUrl=null;pw.innerHTML=`<div style="background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:10px;margin-top:8px;font-size:12px;color:var(--text2);">📄 ${file.name} · ${(file.size/1024).toFixed(1)} KB</div>`;}
+}
+function resetPrueba(){pendingFile=null;document.getElementById('preview-wrap').innerHTML='';document.getElementById('file-input').value='';}
+async function guardarPrueba(){
+  const nom=document.getElementById('pr-nom').value.trim();if(!nom){alert('Descripción obligatoria');return;}
+  const p={id:uid(),nom,tipo:document.getElementById('pr-tipo').value,caso:document.getElementById('pr-caso').value,unidad:document.getElementById('pr-unidad').value,notas:document.getElementById('pr-notas').value,archivo:pendingFile?{...pendingFile}:null,creadoPor:currentUser.nombre,creado:tnow()};
+  DB.pruebas.unshift(p);log(`Evidencia archivada: "${nom}" (${p.tipo}) por ${currentUser.nombre}`);await saveDB();closeM('m-prueba');['pr-nom','pr-caso','pr-notas'].forEach(x=>document.getElementById(x).value='');resetPrueba();renderPruebas();renderDB();
+}
+function verEvidencia(id){
+  const p=DB.pruebas.find(x=>x.id===id);if(!p)return;
+  document.getElementById('ev-ver-tit').textContent=p.nom;
+  let c=`<div class="dgrid"><div><div class="dk">Tipo</div><div class="dv">${p.tipo}</div></div><div><div class="dk">Expediente</div><div class="dv">${p.caso||'—'}</div></div><div><div class="dk">Unidad</div><div class="dv">${p.unidad}</div></div><div><div class="dk">Archivado por</div><div class="dv">${p.creadoPor||'—'}</div></div></div>`;
+  if(p.notas)c+=`<div style="font-size:12px;color:var(--text2);margin:10px 0;padding:8px 12px;background:var(--bg3);border-radius:4px;">${p.notas}</div>`;
+  if(p.archivo){
+    if(p.archivo.dataUrl&&p.tipo==='Foto')c+=`<img src="${p.archivo.dataUrl}" style="width:100%;border-radius:5px;margin-top:10px;">`;
+    else if(p.archivo.dataUrl&&p.tipo==='Video')c+=`<video src="${p.archivo.dataUrl}" controls style="width:100%;border-radius:5px;margin-top:10px;max-height:280px;"></video>`;
+    else if(p.archivo.dataUrl&&p.tipo==='Audio')c+=`<audio src="${p.archivo.dataUrl}" controls style="width:100%;margin-top:10px;"></audio>`;
+    else if(p.archivo.name)c+=`<div style="background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:10px;margin-top:10px;font-size:12px;color:var(--text2);">📄 ${p.archivo.name} · ${(p.archivo.size/1024).toFixed(1)} KB</div>`;
+  }
+  document.getElementById('ev-ver-content').innerHTML=c;openM('m-evver');
+}
+function renderPruebas(){
+  const q=(document.getElementById('s-pru')?.value||'').toLowerCase(),ft=document.getElementById('f-pru-tipo')?.value||'';
+  const f=DB.pruebas.filter(p=>(!q||p.nom.toLowerCase().includes(q))&&(!ft||p.tipo===ft));
+  const el=document.getElementById('list-pruebas'); if(!el) return;
+  if(!f.length){el.innerHTML='<div class="empty">Sin evidencias archivadas</div>';return;}
+  const ico={Foto:'📷',Video:'🎥',Documento:'📄',Audio:'🎙'};
+  el.innerHTML=`<div style="font-size:11px;color:var(--text3);margin-bottom:12px;">${f.length} evidencia${f.length!==1?'s':''} en cadena de custodia</div><div class="ev-grid">${f.map(p=>{const th=p.archivo?.dataUrl&&p.tipo==='Foto'?`<img src="${p.archivo.dataUrl}" class="ev-thumb">`:`<div class="ev-ph">${ico[p.tipo]||'📎'}</div>`;return `<div class="ev-item" onclick="verEvidencia('${p.id}')">${th}${currentUser?.esAdmin?`<button class="btn-del ev-del" onclick="event.stopPropagation();delPrueba('${p.id}')">✕</button>`:''}<div class="ev-name">${p.nom}</div><div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap;">${ebadge(p.tipo)}</div></div>`;}).join('')}</div>`;
+}
+async function delPrueba(id){if(confirm('¿Eliminar evidencia?')){DB.pruebas=DB.pruebas.filter(x=>x.id!==id);await saveDB();renderPruebas();renderDB();}}
+
+// ========== PERSONAS ==========
+async function guardarPersona(){
+  const nom=document.getElementById('p-nom').value.trim();if(!nom){alert('Nombre obligatorio');return;}
+  const p={id:uid(),nom,idC:document.getElementById('p-id').value,rol:document.getElementById('p-rol').value,caso:document.getElementById('p-caso').value,notas:document.getElementById('p-notas').value,creadoPor:currentUser.nombre,creado:tnow()};
+  DB.personas.unshift(p);log(`Persona registrada: ${nom} (${p.rol})`);await saveDB();closeM('m-persona');['p-nom','p-id','p-caso','p-notas'].forEach(x=>document.getElementById(x).value='');renderPersonas();
+}
+function renderPersonas(){
+  const q=(document.getElementById('s-per-s')?.value||'').toLowerCase(),fr=document.getElementById('f-rol')?.value||'';
+  const f=DB.personas.filter(p=>(!q||p.nom.toLowerCase().includes(q))&&(!fr||p.rol===fr));
+  const el=document.getElementById('list-personas'); if(!el) return;
+  el.innerHTML=!f.length?'<div class="empty">Sin personas registradas</div>':f.map(p=>`<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:8px;"><div class="avatar">${p.nom.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--text);">${p.nom}</div><div style="font-size:12px;color:var(--text2);margin-top:2px;">ID: ${p.idC||'—'}${p.caso?' · '+p.caso:''}</div>${p.notas?`<div style="font-size:12px;color:var(--text3);margin-top:3px;">${p.notas.slice(0,80)}</div>`:''}</div><div style="display:flex;gap:6px;align-items:center;">${ebadge(p.rol)}${currentUser?.esAdmin?`<button class="btn-del" onclick="delPersona('${p.id}')">Eliminar</button>`:''}</div></div>`).join('');
+}
+async function delPersona(id){if(confirm('¿Eliminar?')){DB.personas=DB.personas.filter(x=>x.id!==id);await saveDB();renderPersonas();}}
+
+// ========== DOCS ==========
+async function guardarDoc(){
+  const tit=document.getElementById('d-tit').value.trim();if(!tit){alert('Título obligatorio');return;}
+  const d={id:uid(),tit,tipo:document.getElementById('d-tipo').value,caso:document.getElementById('d-caso').value,cont:document.getElementById('d-cont').value,emisor:document.getElementById('d-emis').value,creadoPor:currentUser.nombre,creado:tnow()};
+  DB.docs.unshift(d);log(`Documento "${tit}" emitido`);await saveDB();closeM('m-doc');['d-tit','d-caso','d-cont','d-emis'].forEach(x=>document.getElementById(x).value='');renderDocs();
+}
+function renderDocs(){
+  const q=(document.getElementById('s-doc-s')?.value||'').toLowerCase();
+  const f=DB.docs.filter(d=>!q||d.tit.toLowerCase().includes(q)||d.tipo.toLowerCase().includes(q));
+  const el=document.getElementById('list-docs'); if(!el) return;
+  el.innerHTML=!f.length?'<div class="empty">Sin documentos</div>':f.map(d=>`<div class="card"><div class="card-head"><div><div class="card-title">${d.tit}</div><div class="card-sub">${d.tipo}${d.emisor?' · '+d.emisor:''}${d.caso?' · '+d.caso:''}</div></div>${currentUser?.esAdmin?`<button class="btn-del" onclick="delDoc('${d.id}')">Eliminar</button>`:''}</div>${d.cont?`<div style="font-size:12px;color:var(--text2);margin-top:8px;padding:10px 12px;background:var(--bg3);border-radius:4px;border-left:2px solid var(--border2);">${d.cont.slice(0,220)}</div>`:''}<div style="margin-top:8px;font-size:11px;color:var(--text3);">Por: ${d.creadoPor||'—'} · ${d.creado}</div></div>`).join('');
+}
+async function delDoc(id){if(confirm('¿Eliminar?')){DB.docs=DB.docs.filter(x=>x.id!==id);await saveDB();renderDocs();}}
+
+// ========== BITACORA ==========
+function renderBitacora(){
+  const el=document.getElementById('full-logs'); if(!el) return;
+  el.innerHTML=!DB.logs.length?'<div class="empty">Sin actividad</div>':DB.logs.map(l=>`<div class="log-e"><div class="log-t">${l.t} · ${l.u||'Sistema'}</div><div class="log-m">${l.m}</div></div>`).join('');
+}
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('livedate') && (document.getElementById('livedate').textContent = new Date().toLocaleDateString('es-CO',{weekday:'short',day:'2-digit',month:'long',year:'numeric'}));
+});
+</script>
+</body>
+</html>
